@@ -3,89 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proposal: mobile app clone | Bhupesh Panwar</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Proposal: pre-launch review | Bhupesh Panwar</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fb;--ink:#14213d;--mute:#51607c;--line:#c5d0e4;--blue:#2448d8;--card:#fff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1729;--ink:#e8eefc;--mute:#a3b0cc;--line:#2c3a5a;--blue:#8aa2ff;--card:#17223b}}
+:root{--bg:#f4f8f6;--ink:#10271f;--mute:#4a635a;--line:#c6d9d1;--go:#087a55;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a16;--ink:#e6f4ee;--mute:#9fbab0;--line:#284239;--go:#4fd3a3}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:0 20px 56px}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
-h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;margin-bottom:16px}
-h2{font-size:1.7rem;margin-bottom:18px}
-h3{font-size:1.15rem}
-a{color:var(--blue)}
-p{color:var(--mute)}
-section{padding:44px 0;border-top:1px solid var(--line)}
-.hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap;padding:56px 0}
-.hero>div:first-child{flex:1 1 380px}
-.btn{display:inline-block;margin-top:22px;padding:12px 20px;border-radius:8px;background:var(--blue);color:var(--bg);font-weight:600;text-decoration:none}
-.phones{display:flex;gap:14px;margin:auto}
-figure{text-align:center;font-size:.85rem;color:var(--mute)}
-.phone{width:108px;height:214px;border:2px dashed var(--mute);border-radius:20px;padding:22px 10px;display:grid;gap:8px;grid-template-rows:56px 30px 30px 1fr;margin-bottom:8px}
-.phone i{border:2px dashed var(--line);border-radius:8px}
-.built{border:2px solid var(--blue);background:var(--card)}
-.built i{border:0;background:var(--blue);opacity:.3}
-.built i:last-child{opacity:1;height:28px;align-self:end}
-ol{padding-left:22px}
-li{margin-bottom:16px;color:var(--mute)}
-li b{color:var(--ink)}
-.work{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:14px}
-.rate{font:800 3rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--blue)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:0 20px 56px}
+h1,h2,.big{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:14px}
+h2{font-size:1.5rem;margin-bottom:16px}
+p,li,td{color:var(--mute)}
+header{padding:56px 0 40px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+ul{list-style:none;padding:0}
+li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+li::before{content:"";position:absolute;left:2px;top:18px;width:14px;height:14px;border:2px solid var(--go);border-radius:3px}
+b,th{color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right}
+.big{font-size:2rem;color:var(--go);margin-top:18px}
+a{color:var(--go)}
+p+p{margin-top:14px}
 </style>
 </head>
 <body>
 <main>
-<header class="hero">
-  <div>
-    <h1>Your app, studied closely and rebuilt in React Native</h1>
-    <p>I’m Bhupesh Panwar, a React Native developer. I’ve worked as a React Native developer at a product company and interned at a firmware company.</p>
-    <a class="btn" href="#start">See how we’d start</a>
-  </div>
-  <div class="phones" aria-hidden="true">
-    <figure><div class="phone"><i></i><i></i><i></i><i></i></div>Analyze</figure>
-    <figure><div class="phone built"><i></i><i></i><i></i><i></i></div>Rebuild</figure>
-  </div>
+<header>
+<h1>Find the problems before your users do</h1>
+<p>I’m Bhupesh Panwar, a developer offering a pre-launch review of your fitness web app. AI tools build features quickly, but they can leave gaps in access control, payment handling and error cases that a demo never shows.</p>
 </header>
 
 <section>
-  <h2>What you need</h2>
-  <p>A working app that behaves like your reference app: the same key features, flows and feel. The hard part is rarely the screens. It’s the hidden behavior: loading, empty and error states, offline handling, permissions and what the backend has to do. I map those before writing feature code.</p>
+<h2>What I’ll check</h2>
+<ul>
+<li><b>Code and bugs:</b> risky logic, weak error handling, duplicated or dead code, outdated packages.</li>
+<li><b>User data:</b> sign-in, who can read or change whose records, exposed keys, how health and fitness data is stored.</li>
+<li><b>Payments:</b> server-side price and access checks, webhook verification, failed payments, cancellations and refunds (in test mode).</li>
+<li><b>Devices:</b> key flows on mobile and desktop browsers.</li>
+<li><b>Fitness flows:</b> sign-up, logging, progress totals, units (kg and lb) and dates across time zones.</li>
+<li><b>Growth:</b> slow queries, missing indexes, API limits and running costs.</li>
+</ul>
 </section>
 
 <section>
-  <h2>How I’ll do it</h2>
-  <ol>
-    <li><b>Audit the app.</b> I use it end to end and record every screen, flow and edge case.</li>
-    <li><b>Agree the scope.</b> You get a feature list marked must-have or later, a recommended tech stack, backend needs and an hour estimate.</li>
-    <li><b>Build in milestones.</b> Navigation and core flows first, then secondary features. You get a test build at each milestone.</li>
-    <li><b>Compare and fix.</b> I check the clone side by side with the original and close the gaps.</li>
-    <li><b>Hand over.</b> Source code, setup notes and a release-ready build.</li>
-  </ol>
-  <p>I work from the app’s observable behavior and write original code. Branding, artwork and content will be yours or newly made, unless you own the original and supply them.</p>
+<h2>What you get</h2>
+<p>A written report that ranks each issue as fix before launch, fix soon or can wait, with steps to reproduce it and a recommended fix. We then go through it together.</p>
+<p>This is a practical developer review, not a certified penetration test or legal compliance audit.</p>
 </section>
 
 <section>
-  <h2>Work I’ve built</h2>
-  <div class="work">
-    <h3>Stats Pro, a Chrome extension for YouTube analytics</h3>
-    <p>Tracks views, likes, engagement and estimated revenue, with Excel export. The paid plan adds a viral video finder, AI-assisted analysis, subscriptions and license keys.</p>
-    <a href="https://bhupeshpanwar.github.io/Stats-pro-version-tutorial/">View Stats Pro</a>
-  </div>
-  <div class="work">
-    <h3>Thoughts, a mobile app</h3>
-    <p>My own app, currently in closed testing.</p>
-  </div>
-  <p>More code on <a href="https://github.com/Bhupeshpanwar">my GitHub</a>.</p>
+<h2>Relevant experience</h2>
+<p>I’ve worked as a React Native developer at a product company and interned at a firmware company. I also built <a href="https://bhupeshpanwar.github.io/Stats-pro-version-tutorial/">Stats Pro</a>, a Chrome extension with a paid subscription, license keys, usage limits and AI-assisted features.</p>
+<p>My code: <a href="https://github.com/Bhupeshpanwar">github.com/Bhupeshpanwar</a></p>
 </section>
 
-<section id="start">
-  <h2>Rate and first step</h2>
-  <div class="rate">$8 / hour</div>
-  <p>We can also agree a fixed price per milestone once the scope is clear.</p>
+<section>
+<h2>Time and cost</h2>
+<div class="big">$3 per hour</div>
+<p>Delivered in less than a month from getting access. Fixes are quoted separately.</p>
+</section>
 
-  <p style="margin-top:16px"><b>Send me the app name or store link, the platforms you need (Android, iOS or both) and your deadline.</b></p>
+<section>
+<h2>To get started</h2>
+<p>Please share the tech stack, payment provider, a staging link with test accounts, read access to the code and your target launch date. After launch, I’m open to ongoing fixes and new features.</p>
 </section>
 </main>
 </body>
